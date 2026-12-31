@@ -4,13 +4,13 @@
 
 ## Problem
 
-You are given a  **1-indexed**  array of integers `numbers` that is already  **sorted in non-decreasing order**.
+You are given a **1-indexed** array of integers `numbers` that is already **sorted in non-decreasing order**.
 
-Find  **two**  numbers such that they add up to a specific `target` number. Let these two numbers be `numbers[index1]` and `numbers[index2]` where `1 <= index1 < index2 <= numbers.length`.
+Find **two** numbers such that they add up to a specific `target` number. Let these two numbers be `numbers[index1]` and `numbers[index2]` where `1 <= index1 < index2 <= numbers.length`.
 
 Return the indices of the two numbers `index1` and `index2` as an integer array `[index1, index2]` of length 2.
 
-The tests are generated such that there is  **exactly one solution**. You  **may not**  use the same element twice.
+The tests are generated such that there is **exactly one solution**. You **may not** use the same element twice.
 
 Your solution must use only constant extra space.
 
@@ -47,33 +47,34 @@ Explanation: The sum of -1 and 0 is -1. Therefore index1 = 1, index2 = 2. We ret
 
  **Constraints:** 
 
-- 2 <= numbers.length <= 3 * 104
-- -1000 <= numbers[i] <= 1000
-- numbers is sorted in non-decreasing order.
-- -1000 <= target <= 1000
-- The tests are generated such that there is exactly one solution.
+- `2 <= numbers.length <= 3 * 104`
+- `-1000 <= numbers[i] <= 1000`
+- `numbers` is sorted in **non-decreasing order**.
+- `-1000 <= target <= 1000`
+- The tests are generated such that there is **exactly one solution**.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 96.55%)  
-**Memory:** 48.5 MB (beats 24.96%)  
-**Submitted:** 2026-10-07T16:21:19.818Z  
+**Runtime:** 2 ms (beats 98.91%)  
+**Memory:** 48.4 MB (beats 6.13%)  
+**Submitted:** 2026-12-31T16:31:54.695Z  
 
 ```java
 class Solution {
     public int[] twoSum(int[] numbers, int target) {
-    int left=0,right=numbers.length-1;
-    while(left<right)
-    {
-        if(numbers[left]+numbers[right] == target)
-            return new int[]{left+1,right+1};
-        else if(numbers[left]+numbers[right] < target)
-            left++;
-        else
-            right--;
-    }
-    return new  int[]{-1,-1};
+        int right=numbers.length-1,left=0;
+        while(left<right) {
+            if(numbers[left]+numbers[right]==target){
+                return new int[]{left+1,right+1};
+            }
+            else if(numbers[left]+numbers[right]<target)
+                left++;
+            else
+                right--;
+
+        }
+        return new int[]{-1,-1};
     }
 }
 ```
