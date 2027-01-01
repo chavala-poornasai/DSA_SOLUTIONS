@@ -4,10 +4,12 @@
 
 ## Problem
 
-Given a string `s`, find the length of the  **longest**   **substring**  without duplicate characters.
+Given a string `s`, find the length of the **longest** **substring** without duplicate characters.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -40,38 +42,30 @@ Notice that the answer must be a substring, "pwke" is a subsequence and not a su
 
  **Constraints:** 
 
-- 0 <= s.length <= 105
-- s consists of English letters, digits, symbols and spaces.
+- `0 <= s.length <= 105`
+- `s` consists of English letters, digits, symbols and spaces.
 
 ## Solution
 
 **Language:** Java  
-**Runtime:** 66 ms (beats 41.92%)  
-**Memory:** 48 MB (beats 26.20%)  
-**Submitted:** 2026-10-08T01:19:24.004Z  
+**Runtime:** 69 ms (beats 31.19%)  
+**Memory:** 47.1 MB (beats 85.02%)  
+**Submitted:** 2027-01-01T03:22:33.375Z  
 
 ```java
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int n = s.length();
-        if(n==0)
-            return 0;
-        int res=1;
         int left=0;
+        int maxlen=0;
         HashSet<Character> hs = new HashSet<>();
-        for(int right=0;right<n;right++)
-        {
-            while(hs.contains(s.charAt(right)))
-            {
-                hs.remove(s.charAt(left));
-                left++;
+        for(int right=0;right<s.length();right++) {
+            while(hs.contains(s.charAt(right))) {
+                hs.remove(s.charAt(left++));
             }
-            res= Math.max(res,right-left+1);
-
+            maxlen= Math.max(maxlen,right-left+1);
             hs.add(s.charAt(right));
-            
         }
-        return res;
+        return maxlen;
     }
 }
 ```
